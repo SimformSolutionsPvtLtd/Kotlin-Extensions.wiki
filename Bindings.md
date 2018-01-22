@@ -1,0 +1,2 @@
+- Here are not consept of data binding but bind some property to daily bases used like Animation, Bitmap, Color, Context Provider, Dimen, Drawable, Integer, String and view etc from both Normal and Support (Fragment/SupportFragment-Activity/AppCompatActivity-View).
+- 
