@@ -1,19 +1,20 @@
 - You have used drawable with display notification count, for example in Dashboard with notification option with display count.
-- this extension provide builder pattern with many property set like below.
-1. DrawableResId - set back ground image which you have set badge count.
-2. BadgeColor - set badge count background color with circle.
-3. BadgeSize - set badge size.
-4. BadgePosition - set badge position like top-left, top-right, bottom-left, bottom-right.
-5. TextColor - set badge count text color.
-6. ShowBorder - set badge count background with border.
-7. BadgeBorderColor - set border color.
-8. BadgeBorderSize - set border stroke width.
+- This extension provide builder pattern with many property set like below.
+1. **DrawableResId** - set back ground image which you have set badge count.
+2. **BadgeColor** - set badge count background color with circle.
+3. **BadgeSize** - set badge size.
+4. **BadgePosition** - set badge position like top-left, top-right, bottom-left, bottom-right.
+5. **TextColor** - set badge count text color.
+6. **ShowBorder** - set badge count background with border.
+7. **BadgeBorderColor** - set border color.
+8. **BadgeBorderSize** - set border stroke width.
 etc
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setContentView(R.layout.activity_main)
-
+    
+    ....
     imageView.setBackground(
         DrawableBadge.Builder(applicationContext)
             .drawableResId(backgroundImageId)
@@ -28,5 +29,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
             .build()
             .get(count)
     )
+    ....
+
 }
 ```
