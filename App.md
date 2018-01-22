@@ -38,7 +38,7 @@ launchActivity<VideoActivity>(requestCode = VIDEO_ACTIVITY_REQUEST_CODE,
 - Hide/Show keyboard
 - **fun Activity.hideSoftInput()**
 - **fun Activity.showSoftInput(EditView)**
-``kotlin
+```kotlin
 private lateinit var hideKeyboard: View
 
 override fun onCreate(savedInstanceState: Bundle?) {
