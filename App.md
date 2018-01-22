@@ -1,7 +1,7 @@
-**1. Activity Extension**
- - here extension can define show/hide toolbar, fragment navigator, activity navigation and findviewbyid.
- - **val Activity.rootView: View**
- - Returns root view of Activity
+**1. Activity/AppCopatActivity Extension**
+- here extension can define show/hide toolbar, fragment navigator, activity navigation and findviewbyid.
+- **val Activity.rootView: View**
+- Returns root view of Activity
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -9,9 +9,9 @@ override fun onCreate(savedInstanceState: Bundle?) {
         
     rootView.setBackgroundColor(R.color.light_grey)
 }
-fun Activity.getViewById(@IdRes id: Int): V
 ```
- - Finds and casts a view that was identified by the id attribute
+- Finds and casts a view that was identified by the id attribute
+- **fun Activity.getViewById(@IdRes id: Int): V**
 ```kotlin
 val refreshLayout: SwipeRefreshLayout
 val recyclerView: RecyclerView
@@ -24,9 +24,12 @@ override fun onCreate(savedInstanceState: Bundle?) {
     recyclerView = getViewById(R.id.recycler_view)
 }
 ```
- - Start new activity with action, flag, request code and finish current activity or not.
+- Start new activity with action, flag, request code and finish current activity or not.
+- **inline fun Activity.launchActivity( ... )**
+- **Activity.finishCurrentActivity()**
+- Below option provide to Affinity.
+- **Activity.finishAllCurrentActivity()**
 ```kotlin
-inline fun Activity.launchActivity( ... )
 launchActivity<VideoActivity>(requestCode = VIDEO_ACTIVITY_REQUEST_CODE,
                               finishCurrent = false,
                               flags = Intent.FLAG_ACTIVITY_CLEAR_TOP,
@@ -58,6 +61,26 @@ override fun onCreate(savedInstanceState: Bundle?) {
     toggleKeyboard.setOnClickListener { 
         toggleSoftInput()
     }
+    ...
+}
+```
+- Navigate to framen
+- **Activity.addFragment( ... )**
+- **Activity.replaceFragment( ... )**
+- **Activity.showDialogFragment( ... )**
+- **Activity.getCurrentActiveFragment( ...)**
+- **Activity.clearAllFragment()**
+- **Activity.onBackTrackFragment()**
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    ...
+    addFragment(frameId = R.id.frame_container, 
+                fragment = new HomeFragment()
+    )
+    replaceFragment(frameId = R.id.frame_container, 
+                fragment = new HomeFragment(),
+                addToBackStack = false
+    )
     ...
 }
 ```
