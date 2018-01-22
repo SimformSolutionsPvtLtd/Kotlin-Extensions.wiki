@@ -1,4 +1,4 @@
-**# Small library that contains common extensions for Android**
+# **Small library that contains common extensions for Android**
 
 * Provide the shortest way to do things.
 * Reduce count of "Compat" and "Utils" classes.
