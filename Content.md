@@ -110,3 +110,24 @@ override fun onCreate(savedInstanceState: Bundle) {
     ...
 }
 ```
+# 4.General use
+- **Before**
+```kotlin
+override fun onCreate(savedInstanceState: Bundle) {
+    ...
+    val color = ContextCompat.getColor(this, R.color.cyan)
+    val drawable = ContextCompat.getDrawable(this, R.drawable.background)
+    val stateList = ContextCompat.getColorStateList(this, R.drawable.state_list)
+    ...
+}
+```
+- **After**
+```kotlin
+override fun onCreate(savedInstanceState: Bundle) {
+    ...
+    val color = getThemedColor(R.color.cyan)
+    val drawable = getThemedDrawable(R.drawable.background)
+    val stateList = getThemedColorStateList(R.drawable.state_list)
+    ...
+}
+```
