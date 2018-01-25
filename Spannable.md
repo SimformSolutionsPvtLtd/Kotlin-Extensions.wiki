@@ -1,42 +1,65 @@
-- This module use for simplify to use of SpannableStringBuilder.
-```xml
-<string name="txt_param_prefix_space">&#160;%1$s:&#160;</string>
-<string name="txt_param_postfix_space">%1$s:&#160;</string>
-```
+- This module use for simplify to use of SpannableStringBuilder(wrappers).
+- **Supported Spans:**
+1. AbsoluteSizeSpan 
+1. AlignmentSpan 
+1. BackgroundColorSpan 
+1. BulletSpan 
+1. ClickableSpan 
+1. DrawableMarginSpan 
+1. ForegroundColorSpan 
+1. IconMarginSpan 
+1. ImageSpan 
+1. LeadingMarginSpan 
+1. MaskFilterSpan 
+1. QuoteSpan 
+1. RelativeSizeSpan 
+1. ScaleXSpan 
+1. StrikethroughSpan 
+1. StyleSpan 
+1. SubscriptSpan 
+1. SuperscriptSpan 
+1. TextAppearanceSpan
+1. FontfaceSpan 
+1. TypefaceSpan 
+1. URLSpan 
+1. UnderlineSpan
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle) {
     ...
-    val spannable = SpanBuilder()
-    for(type in 0 until data.orderProductParam.size) {
-        if(type == 0)
-               spannable.append(String.format(getString(R.string.txt_param_postfix_space), data.orderProductParam[type].paramTypeData.type), CustomTypefaceSpan(ResourcesCompat.getFont(mContext, R.font.poppins_regular)!!))
-        else
-               spannable.append(String.format(getString(R.string.txt_param_prefix_space), data.orderProductParam[type].paramTypeData.type), CustomTypefaceSpan(ResourcesCompat.getFont(mContext, R.font.poppins_regular)!!))
-        spannable.append(data.orderProductParam[type].type, CustomTypefaceSpan(ResourcesCompat.getFont(mContext, R.font.poppins_medium)!!))
-     }
-     txtOption.text = spannable    
-     ...
+    val span = span {
+       text("Regular text\n")
+       +"Or with the 'plus operator'\n"
+
+       /*Nested spans*/
+       bold {
+         backgroundColor(Color.BLACK) {
+             foregroundColor(Color.BLUE) {
+                 +"Nested spans"
+             }
+         }
+         +" works too!\n"
+       }
+
+       /*Click callback*/
+       quote(Color.RED) {
+         url("https://google.com", { println(it.url); /*redirect?*/ true }) {
+             monospace {
+                 +"Google"
+             }
+         }
+       }
+
+       /*Anonymous Span classes*/
+       strikethrough(object : StrikethroughSpan() {
+         override fun updateDrawState(ds: TextPaint?) {
+             super.updateDrawState(ds)
+             ds?.alpha = 50
+         }
+       }) {
+         +"\nstrikethrough with alpha"
+       }
+    }
+    textView.text = span.build()    
+    ...
 }
-```
-## - Font file 
-1. poppins_regular.xml 
-```xml
-<!-- Font path - res/font -->
-<?xml version="1.0" encoding="utf-8"?>
-<font-family xmlns:app="http://schemas.android.com/apk/res-auto"
-        app:fontProviderAuthority="com.google.android.gms.fonts"
-        app:fontProviderPackage="com.google.android.gms"
-        app:fontProviderQuery="Poppins"
-        app:fontProviderCerts="@array/com_google_android_gms_fonts_certs">
-</font-family>
-```
-2. poppins_medium.xml
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<font-family xmlns:app="http://schemas.android.com/apk/res-auto"
-        app:fontProviderAuthority="com.google.android.gms.fonts"
-        app:fontProviderPackage="com.google.android.gms"
-        app:fontProviderQuery="name=Poppins&amp;weight=500"
-        app:fontProviderCerts="@array/com_google_android_gms_fonts_certs">
-</font-family>
 ```
