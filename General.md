@@ -1,1 +1,11 @@
-agsd
+## 1. Date
+## 2. File
+## 3. Integer
+## 4. Json
+## 5. HashKey
+## 6. Maps
+## 7. Photos
+## 8. Streams
+## 9. Strings
+## 10. Time
+## 11. Location
