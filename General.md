@@ -97,5 +97,38 @@ private fun resultMesage(context: Context, resultCode: Int, path: String) {
 - **IsNumeric()** :- Check the given string is alpha bate or numeric digits.
 - **IsPhoneNumber()** :- Check the give string is phone number valid or not.
 - etc like **random**, **toBitmap**, **ellipsize**, **toDate**, **plainText**, **isNull**, **IsEqual**, **noNumber**, **onlyNumber**, **allUpperCase**, **allLowerCase**, **atLeastOneLowerCase**, **atLeastOneUpperCase**, **atLeastOneNumber**, **startWithNonNumber**, **noSpecialCharacter** and **atLeastOneSpecialCharacter**.  
-## 10. Time
+## 10. Times
+- This extension use for schedule task for execute particular time.
+- **operator fun Calendar.plus(other : Interval<TimeUnit>) :Calendar **
+- **operator fun Calendar.minus(other :Interval<TimeUnit>) :Calendar**
+- **fun Thread.sleep(interval :Interval<TimeUnit>)**
+- **fun Timer.schedule(task :TimerTask, period :Interval<TimeUnit>)**
+- **fun Timer.schedule(task :TimerTask, delay :Interval<TimeUnit>, period :Interval<TimeUnit>)**
+- **fun Timer.schedule(task :TimerTask, firstTime :Date, period :Interval<TimeUnit>)**
+- **fun Timer.scheduleAtFixedRate(task :TimerTask, delay :Interval<TimeUnit>, period :Interval<TimeUnit>)**
+- **fun Timer.scheduleAtFixedRate(task :TimerTask, firstTime :Date, period :Interval<TimeUnit>)**
+- **inline fun Timer.schedule(delay :Interval<TimeUnit>, crossinline action :TimerTask.() -> Unit)**
+- **inline fun Timer.schedule(delay :Interval<TimeUnit>, period :Interval<TimeUnit>, crossinline action :TimerTask.() -> Unit)**
+- **inline fun Timer.schedule(time :Date, period :Interval<TimeUnit>, crossinline action :TimerTask.() -> Unit)**
+- **inline fun Timer.scheduleAtFixedRate(delay :Interval<TimeUnit>, period :Interval<TimeUnit>, crossinline action :TimerTask.() -> Unit)**
+- **inline fun Timer.scheduleAtFixedRate(time :Date, period :Interval<TimeUnit>, crossinline action :TimerTask.() -> Unit)**
 ## 11. Location
+- 
+```kotlin
+// NOTE :- Implement LifecycleOwner
+override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    ....
+    lifecycle.addObserver(MyLocationUpdateObserver(context, listener = object : MyLocationUpdateObserver.MyLocationString {
+        override fun getLocation(string: String) {
+            mViewModel.setCurrentLocation(string)
+        }
+
+        override fun setLocation(): String {
+            return mViewModel.getCurrentLocation().value.toString()
+        }
+
+    }))
+    ....
+}
+```
