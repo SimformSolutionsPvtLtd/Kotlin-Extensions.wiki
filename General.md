@@ -7,6 +7,12 @@
 - **fun String.parseDate( ... ) : Date?** `Convert string to date with given formate.`
 - **fun String.toDateString( ... ) : String** `Convert string date to given date formate.`
 ## 2. File
+- Here module provide download, read, save and find real path etc extension available.
+- **fun downloadFile( ... ) :Uri?** `Download file from url and return Uri.`
+- **fun String.toFile() = File** `Get File from file path.`
+- **fun saveFile( ... ) :File** `Save string content as file.`
+- **fun File.readFile() :String** `Read file and return string content.`
+- **infix fun Uri.getRealPathFromURI(context :Context) :String?** `Get real path from Uri.`
 ## 3. Integer
 - Convert readable distance from meters.
 - **fun Int.readableDistanceFromMeters(): String**
@@ -15,6 +21,7 @@
 - Generate random integer.
 - **fun ClosedRange<Int>.random()**
 ## 4. Json
+- General json utility function. 
 ## 5. HashKey
 - Generate hash key for Facebook integration use
 - **fun Context.getKeyHash(): String**
@@ -26,8 +33,69 @@ override fun onCreate(savedInstanceState: Bundle) {
 }
 ```
 ## 6. Maps
+- Here, set current location or navigation from native google man app.
 ## 7. Photos
+- Used for get image/video from **gallery** or capture **camera**.
+```kotlin
+fun onImageGalleryClick(view: View) {
+    PickMediaExtensions.instance.pickFromGallery(view.context, { resultCode: Int, path: String -> resultMesage(view.context, resultCode, path) })
+}
+
+fun onImageCameraClick(view: View) {
+    PickMediaExtensions.instance.pickFromCamera(view.context, { resultCode: Int, path: String -> resultMesage(view.context, resultCode, path) })
+}
+
+fun onVideoGalleryClick(view: View) {
+    PickMediaExtensions.instance.pickFromVideo(view.context, { resultCode: Int, path: String -> resultMesage(view.context, resultCode, path) })
+}
+
+fun onVideoCameraClick(view: View) {
+    PickMediaExtensions.instance.pickFromVideoCamera(view.context, { resultCode: Int, path: String -> resultMesage(view.context, resultCode, path) })
+}
+
+private fun resultMesage(context: Context, resultCode: Int, path: String) {
+    if (resultCode == PickMediaExtensions.PICK_FAILED) {
+        throw SecurityException("not granted permission to pick media files")
+    }
+
+    val realPath1 = context.getRealPathFromURI(Uri.parse(path))
+    if(realPath1 != null) {
+        val width = realPath1.getImageWidth()
+        val height = realPath1.getImageHeight()
+        val degree = getPhotoOrientationDegree(realPath1)
+
+        txtUrl.text = "uri -> $realPath1 , width -> $width , height -> $height , degree -> $degree"
+
+        val bitmap = BitmapFactory.decodeFile(realPath1)
+        imgView.setImageBitmap(bitmap)
+
+        context.requestMediaScanner(realPath1)
+    } else {
+        val realPath = Uri.parse(path) getRealPath context
+        val width = realPath.getImageWidth()
+        val height = realPath.getImageHeight()
+        val degree = getPhotoOrientationDegree(realPath)
+
+        txtUrl.text = "uri -> $realPath , width -> $width , height -> $height , degree -> $degree"
+
+        val bitmap = BitmapFactory.decodeFile(realPath)
+        imgView.setImageBitmap(bitmap)
+
+        context.requestMediaScanner(realPath)
+    }
+}
+```
 ## 8. Streams
+- This module based on InputStream to get String, File or Bitmap.
+- **fun InputStream.getString(): String**
+- **fun InputStream.outAsFile( ... ): File**
+- **fun InputStream.outAsBitmap(): Bitmap?**
 ## 9. Strings
+- This module allow to Compare, Check or validate of string object.
+- **isValidEmail()** :- Check for email address correct or not.
+- **IsUrl()** :- Check the given string is url or not.
+- **IsNumeric()** :- Check the given string is alpha bate or numeric digits.
+- **IsPhoneNumber()** :- Check the give string is phone number valid or not.
+- etc like **random**, **toBitmap**, **ellipsize**, **toDate**, **plainText**, **isNull**, **IsEqual**, **noNumber**, **onlyNumber**, **allUpperCase**, **allLowerCase**, **atLeastOneLowerCase**, **atLeastOneUpperCase**, **atLeastOneNumber**, **startWithNonNumber**, **noSpecialCharacter** and **atLeastOneSpecialCharacter**.  
 ## 10. Time
 ## 11. Location
