@@ -119,15 +119,16 @@ private fun resultMesage(context: Context, resultCode: Int, path: String) {
 override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
     ....
-    lifecycle.addObserver(MyLocationUpdateObserver(context, listener = object : MyLocationUpdateObserver.MyLocationString {
-        override fun getLocation(string: String) {
-            mViewModel.setCurrentLocation(string)
+    lifecycle.addObserver(MyLocationUpdateObserver(context, true, listener = object : Locations.LocationCallback {
+        override fun onSuccess(location :Location) {
+            ....
         }
-
-        override fun setLocation(): String {
-            return mViewModel.getCurrentLocation().value.toString()
+        override onFailure(e :Exception) {
+            ....
         }
-
+        override locationDisabled() {
+            ....
+        }
     }))
     ....
 }
