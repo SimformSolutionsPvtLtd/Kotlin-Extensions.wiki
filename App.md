@@ -87,17 +87,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 - Allow Runtime permission for marshmallow and above
 - **fun Activity.isPermissionsGranted( ... )**
 - **fun Activity.requestPermissions( ... )**
-- Show toast for user notify to progress result.
-- **fun Activity.showShortToast( ... )**
-- **fun Activity.showLongToast( ... )**
-```kotlin
-override fun onCreate(savedInstanceState: Bundle?) {
-    ...
-    showShortToast(R.string.msg_no_internet_available)
-    showLongToast(getString(R.string.msg_no_internet_available))
-    ...
-}
-```
+
 **2. Fragment/SupportFragment Extension**
 - here extension can define show/hide toolbar, fragment navigator, activity navigation and findviewbyid.
 - Finds and casts a view that was identified by the id attribute
@@ -175,14 +165,3 @@ override fun onCreate(savedInstanceState: Bundle?) {
 - Allow Runtime permission for marshmallow and above
 - **fun Fragment.isPermissionsGranted( ... )**
 - **fun Fragment.requestPermissions( ... )**
-- Show toast for user notify to progress result.
-- **fun Activity.showShortToast( ... )**
-- **fun Activity.showLongToast( ... )**
-```kotlin
-override fun onCreate(savedInstanceState: Bundle?) {
-    ...
-    showShortToast(R.string.msg_no_internet_available)
-    showLongToast(getString(R.string.msg_no_internet_available))
-    ...
-}
-```
