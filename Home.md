@@ -15,4 +15,14 @@
 * Retrofit 2 with dynamic url change without create retrofit object and CallbackWrapper to customise response.
 * Dagger 2.
 * RxJava 2.
+# Add Build.gradle file
 
+```gradle
+//Add Dependencies for app level build.gradle
+repositories {
+    mavenCentral()
+}
+dependencies {
+  implementation 'com.kevadiyakrunalk:kotlinextensions:1.0.0'
+}
+```
