@@ -1,13 +1,14 @@
 **1. Activity/AppCopatActivity Extension**
-- here extension can define show/hide toolbar, fragment navigator, activity navigation and findviewbyid.
+- Here extension can define show/hide toolbar, fragment navigator, activity navigation and findViewById.
 - **val Activity.rootView: View**
-- Returns root view of Activity
+- Returns root view of given Activity
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setContentView(R.layout.activity_main)
-        
+    ....    
     rootView.setBackgroundColor(R.color.light_grey)
+    ....
 }
 ```
 - Finds and casts a view that was identified by the id attribute
@@ -19,9 +20,10 @@ val recyclerView: RecyclerView
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setContentView(R.layout.activity_main)
-        
+    ....    
     refreshLayout = getViewById(R.id.refresh_layout)
     recyclerView = getViewById(R.id.recycler_view)
+    ....
 }
 ```
 - Start new activity with action, flag, request code and finish current activity or not.
@@ -45,11 +47,11 @@ launchActivity<VideoActivity>(requestCode = VIDEO_ACTIVITY_REQUEST_CODE,
 private lateinit var hideKeyboard: View
 
 override fun onCreate(savedInstanceState: Bundle?) {
-    ...
+    ....
     hideKeyboard.setOnClickListener { 
         hideSoftInput()
     }
-    ...
+    ....
 }
 ```
 - **fun Activity.toggleSoftInput()**
@@ -57,11 +59,11 @@ override fun onCreate(savedInstanceState: Bundle?) {
 private lateinit var toggleKeyboard: View
 
 override fun onCreate(savedInstanceState: Bundle?) {
-    ...
+    ....
     toggleKeyboard.setOnClickListener { 
         toggleSoftInput()
     }
-    ...
+    ....
 }
 ```
 - Navigate to fragment
@@ -73,7 +75,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 - **Activity.onBackTrackFragment()**
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
-    ...
+    ....
     addFragment(frameId = R.id.frame_container, 
                 fragment = new HomeFragment()
     )
@@ -81,7 +83,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
                 fragment = new HomeFragment(),
                 addToBackStack = false
     )
-    ...
+    ....
 }
 ```
 - Allow Runtime permission for marshmallow and above
