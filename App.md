@@ -91,7 +91,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 - **fun Activity.requestPermissions( ... )**
 
 **2. Fragment/SupportFragment Extension**
-- here extension can define show/hide toolbar, fragment navigator, activity navigation and findviewbyid.
+- Here extension can define show/hide toolbar, fragment navigator, activity navigation and findviewbyid.
 - Finds and casts a view that was identified by the id attribute
 - **fun Fragment.findView(@IdRes id: Int): V**
 ```kotlin
@@ -101,9 +101,10 @@ val recyclerView: RecyclerView
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     setContentView(R.layout.activity_main)
-        
+    ....     
     refreshLayout = findView(R.id.refresh_layout)
     recyclerView = findView(R.id.recycler_view)
+    ....
 }
 ```
 - Start new activity with action, flag, request code and finish current activity or not.
