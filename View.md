@@ -19,7 +19,7 @@ override fun onCreate(savedInstanceState: Bundle) {
 }
 ```  
 ## 2. Find View
-- Get component from view.
+- Get component widget from view/viewgroup.
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle) {
     findView<Button>(R.id.search_button) {
@@ -103,7 +103,7 @@ override fun onCreate(savedInstanceState: Bundle) {
 }
 ```
 ## 7. SnackBar
-- Display user acknowledgement perpose.
+- Display user acknowledgement perpose for display message.
 - **fun View.snackBar( ... )**
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle) {
@@ -113,6 +113,7 @@ override fun onCreate(savedInstanceState: Bundle) {
 }
 ```
 ## 8. Height/Width
+- Set view height and width in widget component.
 - **fun View.height( ... )**
 - **fun View.width( ... )**
 ```kotlin
