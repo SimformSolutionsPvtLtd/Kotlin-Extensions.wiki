@@ -1,4 +1,4 @@
-- You have used drawable with display notification count, for example in Dashboard with notification option with display count.
+- You have used drawable with display notification count, for example in Dashboard screen to notification option with display count.
 - This extension provide builder pattern with many property set like below.
 1. **DrawableResId** - set back ground image which you have set badge count.
 2. **BadgeColor** - set badge count background color with circle.
