@@ -1,4 +1,4 @@
-Let's you create bundles in a simple way and with operators.
+- Let's you create bundles in a simple way and with operators.
 ```kotlin
 val bundle = bundle {
     //put key(String), value(Any)
