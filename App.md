@@ -1,4 +1,4 @@
-**1. Activity/AppCopatActivity Extension**
+**1. Activity/AppCompatActivity Extension**
 - Here extension can define show/hide toolbar, fragment navigator, activity navigation and findViewById.
 - **val Activity.rootView: View**
 - Returns root view of given Activity
