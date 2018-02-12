@@ -9,6 +9,20 @@
 7. String
 8. View 
 ,etc.
+- Here there are two type of bindings provide,
+1. Compulsory
+  - This type of bindings will get the property with return data if found otherwise throw exception.
+  - For Example 
+  ```kotlin
+  val myView: TextView by view(R.id.my_view)
+  ```  
+2. Optional
+  - This type of bindings will get the property with return data if exist otherwise return null value.
+  - For Example
+  ```kotlin
+  val myView: TextView? by viewOptional(R.id.my_view)
+  ``` 
+- Also you have single or multiple bindings.
 ```kotlin
 class MyActivity : Activity() {
     ....
