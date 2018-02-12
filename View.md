@@ -152,7 +152,23 @@ override fun onCreate(savedInstanceState: Bundle) {
 - You have apply to add, remove and get operation on view.
 - **val ViewGroup.views: List<View>**
 - **infix operator fun ViewGroup.plusAssign( ... )**
+  - Adds a child view to ViewGroup
+  ```kotlin
+  override fun onCreate(savedInstanceState: Bundle) {
+    ...
+    linearLayout + editText
+    ...
+   }
+  ```
 - **infix operator fun ViewGroup.minusAssign( ... )**
+- Removes a child view from ViewGroup
+  ```kotlin
+  override fun onCreate(savedInstanceState: Bundle) {
+    ...
+    linearLayout - editText
+    ...
+   }
+  ```
 - **operator fun ViewGroup.get( ... ): View**
 - **operator fun ViewGroup.contains( ... )**
 - **inline fun ViewGroup.forEach( ... )**
