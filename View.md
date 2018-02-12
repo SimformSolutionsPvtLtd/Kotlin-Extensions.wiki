@@ -161,7 +161,7 @@ override fun onCreate(savedInstanceState: Bundle) {
    }
   ```
 - **infix operator fun ViewGroup.minusAssign( ... )**
-- Removes a child view from ViewGroup
+  - Removes a child view from ViewGroup
   ```kotlin
   override fun onCreate(savedInstanceState: Bundle) {
     ...
